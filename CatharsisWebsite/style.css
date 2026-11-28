@@ -1,17 +1,43 @@
-/* Blank template: just enough styling to get started.
-   Page order: index > about > resources > questionnaire > meditation
-   > products > fish > advice > warning > end */
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.6;
-  max-width: 720px;
-  margin: 40px auto;
-  padding: 0 20px;
-  color: #333;
+  font-family: "VT323", monospace;
+  font-size: 22px;
+  line-height: 1.4;
+  margin: 0;
+  color: #222;
+  min-height: 100vh;
+
+
+  background-color: #ddd;
+  background-image: var(--bg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 
-h1 { margin-bottom: 10px; }
+
+.content {
+  max-width: 720px;
+  margin: 40px auto;
+  padding: 20px 28px;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+input, textarea, button { font-family: inherit; font-size: inherit; }
+
+
+.page-index         { --bg: url("images/Background1.png"); }
+.page-about         { --bg: url("images/Background2.png"); }
+.page-resources     { --bg: url("images/Background3.png"); }
+.page-questionnaire { --bg: url("images/Background5.png"); }
+.page-meditation    { --bg: url("images/Background4.png"); }
+.page-products      { --bg: url("images/Background6.png"); }
+.page-advice        { --bg: url("images/Background7.png"); }
+.page-warning       { --bg: url("images/Background8.png"); }
+.page-end           { --bg: url("images/Background9.png"); }
+
+h1 { margin: 0 0 10px; font-size: 2.2rem; font-weight: normal; }
 
 a.next {
   display: inline-block;
@@ -24,7 +50,7 @@ a.next {
 
 .page-number { font-size: 0.8rem; color: #888; }
 
-/* Questionnaire: one question visible at a time (CSS only) */
+
 .step { display: none; }
 .step:target { display: block; }
 .steps:not(:has(:target)) #q1 { display: block; }
