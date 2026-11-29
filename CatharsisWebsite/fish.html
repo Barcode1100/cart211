@@ -10,11 +10,28 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="page-fish">
+
+
+<img class="fish-full" src="assets/fish.gif" alt="Spinning 3D model">
+
+  <audio id="music" src="assets/FishPage.wav" autoplay loop></audio>
+
   <div class="content">
-  <p class="page-number">Page 7 of 10</p>
-  <h1>Fish Page</h1>
-  <p>Fish page content goes here.</p>
-  <a class="next" href="advice.html">Next</a>
+    
+    <h1>Got somewhere to be?</h1>
+
+   
+   <a class="next wait-20" href="advice.html">Next</a>
   </div>
+
+  <script>
+    
+    var music = document.getElementById("music");
+    music.play().catch(function () {
+      ["click", "keydown", "touchstart"].forEach(function (evt) {
+        document.addEventListener(evt, function () { music.play(); }, { once: true });
+      });
+    });
+  </script>
 </body>
 </html>

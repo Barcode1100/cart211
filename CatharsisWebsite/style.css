@@ -54,3 +54,37 @@ a.next {
 .step { display: none; }
 .step:target { display: block; }
 .steps:not(:has(:target)) #q1 { display: block; }
+
+.fish-full {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: contain;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.page-fish .content {
+  position: relative;
+  z-index: 1;
+  background: none;
+  color: #fff;
+  text-shadow: 0 0 6px #000, 0 0 12px #000;
+}
+.page-fish a.next { color: #fff; border-color: #fff; }
+
+
+.wait-20 {
+  visibility: hidden;
+  animation: reveal 0s linear 20s forwards;
+}
+@keyframes reveal { to { visibility: visible; } }
+
+.bubbleimg {
+  display: block;
+  margin: 0 auto 40px;   
+  max-width: 720px;      
+  width: 90%;           
+  height: auto;
+}
