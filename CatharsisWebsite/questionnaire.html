@@ -11,37 +11,61 @@
 </head>
 <body class="page-questionnaire">
   <div class="content">
-  <p class="page-number">Page 4 of 10</p>
-  <h1>Questionnaire</h1>
+    <p class="page-number">Page 4 of 10</p>
+    <h1>Questionnaire</h1>
 
-  <!-- One question shows at a time. Each "Next" link points to the
-       id of the following step. Copy a <section> to add a question. -->
-  <div class="steps">
+    <div class="steps">
 
-    <section class="step" id="q1">
-      <p>Question 1</p>
-      <input type="text">
-      <br><a class="next" href="#q2">Next</a>
-    </section>
+      <section class="step" id="q1">
+        <p>What is your name?</p>
+        <input type="text" required pattern=".*\S.*" data-save="name">
+        <br><a class="next" href="#q2">Next</a>
+      </section>
 
-    <section class="step" id="q2">
-      <p>Question 2</p>
-      <input type="text">
-      <br><a class="next" href="#q3">Next</a>
-    </section>
+      <section class="step" id="q2">
+        <p>How old are you?</p>
+        <input type="number" min="1" required data-save="age">
+        <br><a class="next" href="#q3">Next</a>
+      </section>
 
-    <section class="step" id="q3">
-      <p>Question 3</p>
-      <input type="text">
-      <br><a class="next" href="#done">Next</a>
-    </section>
+      <section class="step" id="q3">
+        <p>What country do you live in?</p>
+        <input type="text" required pattern=".*\S.*" data-save="country">
+        <br><a class="next" href="#q4">Next</a>
+      </section>
 
-    <section class="step" id="done">
-      <p>Thank you.</p>
-      <a class="next" href="meditation.html">Continue</a>
-    </section>
+      <section class="step" id="q4">
+        <p>How hard is it for you to breathe?</p>
+        <a class="next" href="#q5" data-save="breathing" data-value="easy">Easy</a>
+        <a class="next" href="#q5" data-save="breathing" data-value="hard">Hard</a>
+      </section>
 
+      <section class="step" id="q5">
+        <p>Are you alone?</p>
+        <a class="next" href="#done" data-save="alone" data-value="yes">Yes</a>
+        <a class="next" href="#done" data-save="alone" data-value="no">No</a>
+      </section>
+
+      <section class="step" id="done">
+        <p>I value your answers.</p>
+        <a class="next" href="meditation.html">Continue</a>
+      </section>
+
+    </div>
   </div>
-  </div>
+
+  <script>
+
+    document.querySelectorAll("input[data-save]").forEach(function (box) {
+      box.addEventListener("input", function () {
+        sessionStorage.setItem(box.dataset.save, box.value.trim());
+      });
+    });
+    document.querySelectorAll("a[data-save]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        sessionStorage.setItem(btn.dataset.save, btn.dataset.value);
+      });
+    });
+  </script>
 </body>
 </html>

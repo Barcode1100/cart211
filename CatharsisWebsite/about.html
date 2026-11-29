@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About</title>
+  <title></title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
@@ -12,9 +12,26 @@
 <body class="page-about">
   <div class="content">
   <p class="page-number">Page 2 of 10</p>
-  <h1>About</h1>
-  <p>About text goes here.</p>
+  <h1>Our goals revolve around you!</h1>
+  <p>Here at Catharsis, we are committed to providing you with the best possible user experience. You will leave feeling fresh as a daisy!
+    Throughout this website, you will find a variety of helpful resources, an insightful questionnaire, a selection of reccomended products and a very helpful meditation guide.
+
+    
+  </p>
+  <p>We hope you enjoy your time here and that you find the help you need!</p>
   <a class="next" href="resources.html">Next</a>
   </div>
+  <img class="side-left" src="assets/Isolation.png" alt="" width="500" height="800">
+  <div class="popup" data-delay="2" hidden>
+  <img src="assets/Time.png" alt="">
+  <button data-close id="clock"></button>
+</div>
+<script src="popups.js"></script>
+<script>
+  var clock = document.getElementById("clock");
+  function tick() { clock.textContent = new Date().toLocaleTimeString(); }
+  tick();
+  setInterval(tick, 1000);
+</script>
 </body>
 </html>

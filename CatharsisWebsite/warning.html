@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Warning</title>
+  <title>You messed up!</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
@@ -11,10 +11,40 @@
 </head>
 <body class="page-warning">
   <div class="content">
-  <p class="page-number">Page 9 of 10</p>
-  <h1>Fake Warning Page</h1>
-  <p>Warning text goes here.</p>
-  <a class="next" href="end.html">Next</a>
+    <p class="page-number">Page 9 of 10</p>
+    <h1>Fake Warning Page</h1>
+
+    <p>Hello <span data-fill="name">stranger</span>.
+       You would think that at the age of <span data-fill="age">your age</span>
+       you would learn some basic internet safety?</p>
+
+    <p>We know you are currently in <span data-fill="country">somewhere</span>,
+       and we are steadily honing in on your precise location.</p>
+
+    <p>For someone who finds it <span data-fill="breathing"></span> to breathe,
+       maybe our presence will change that.</p>
+
+    <p id="if-alone" hidden>Perhaps it isn't a good thing to be browsing alone, right?</p>
+    <p id="if-not-alone" hidden>There might be others with you right now. However, that won't matter!</p>
+
+    <p>Also, I'd check your bank details if I were you, you made a pretty big purchase!</p>
+
+    <a class="next" href="end.html">Next</a>
   </div>
+
+  <script>
+   
+    document.querySelectorAll("[data-fill]").forEach(function (blank) {
+      var answer = sessionStorage.getItem(blank.dataset.fill);
+      if (answer) blank.textContent = answer;
+    });
+
+    var alone = sessionStorage.getItem("alone");
+    if (alone === "no") {
+      document.getElementById("if-not-alone").hidden = false;
+    } else {
+      document.getElementById("if-alone").hidden = false;
+    }
+  </script>
 </body>
 </html>

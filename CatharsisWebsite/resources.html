@@ -11,10 +11,53 @@
 </head>
 <body class="page-resources">
   <div class="content">
-  <p class="page-number">Page 3 of 10</p>
-  <h1>Resources</h1>
-  <p>Resources text goes here.</p>
-  <a class="next" href="questionnaire.html#q1">Next</a>
+    <p class="page-number">Page 3 of 10</p>
+    <h1>Resources</h1>
+    <p>Before we unlock your resources, we just need a few things from you.</p>
+
+    <div class="consent">
+      <h2>Terms &amp; Conditions (47 pages)</h2>
+
+      <div class="terms">
+        <p>1. By reading this sentence you have agreed to all of it.</p>
+        <p>2. Catharsis may remember everything you type, click, hover over or hesitate on.</p>
+        <p>3. Catharsis may share what it knows about you with trusted partners. The partners are not trusted by you.</p>
+        <p>4. Catharsis is not responsible for any feelings you may still have.</p>
+        <p>5. Catharsis may contact you at any time of day, including when you are or aren't alone.</p>
+        <p>6. You may leave at any time. We would rather you didn't.</p>
+        <p>7. These terms may change without notice, and probably already have.</p>
+        <p>8. By scrolling to the bottom of this box you confirm that you did not read it.</p>
+        <p>9. Pages 9 to 47 have been left out to save you time.</p>
+        <p>10. I am listening.</p>
+          <p>
+Oh you are still reading? Just click the damn box already.
+</p>
+      
+      </div>
+
+     
+      <label><input type="checkbox" checked disabled> Share my answers with trusted partners (required)</label>
+      <label><input type="checkbox" checked disabled> Show me personalised offers when I am vulnerable (required)</label>
+      <label><input type="checkbox" checked disabled> Remember everything I type (required)</label>
+
+      <!-- The Next button only shows while this box is ticked -->
+      <input type="checkbox" id="agree">
+      <label for="agree" class="agree-label">I have read and agree to the Terms &amp; Conditions</label>
+
+      <p class="must">You must agree to continue.</p>
+
+      <a class="next accept" href="questionnaire.html#q1">Accept all</a>
+      <a class="tiny" href="#" onclick="return false;">Manage preferences</a>
+    </div>
   </div>
+
+  <!-- Tired.png pop-up (Yes / No) -->
+  <div class="popup" data-delay="2" hidden>
+    <img src="assets/Tired.png" alt="">
+    <button data-close>Yes</button>
+    <button data-close>No</button>
+  </div>
+
+  <script src="popups.js"></script>
 </body>
 </html>

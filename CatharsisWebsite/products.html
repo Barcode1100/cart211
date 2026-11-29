@@ -12,10 +12,59 @@
 </head>
 <body class="page-products">
   <div class="content">
+ <div class="content">
   <p class="page-number">Page 6 of 10</p>
-  <h1>Products</h1>
-  <p>Products go here. (Pop-ups 2 and 3)</p>
-  <a class="next" href="fish.html">Buy Now</a>
+  <h1>Please browse the products selected for you!</h1>
+
+  <div class="products">
+    <div class="product">
+      <img src="assets/Flower.png" alt="" width="400" height="800">
+      <div class="product-text">
+        <p>Beautiful Flower</p>
+        <p>How could you feel lonely when you have life with you?</p>
+        <small>Price: $50.00</small>
+      </div>
+    </div>
+    <div class="product">
+      <img src="assets/Card.png" alt="" width="400" height="800">
+      <div class="product-text">
+        <p>Lovely Card</p>
+        <p>Buy this and we'll write a personalized message for you!(Full address required)</p>
+        <small>Price: $100.00</small>
+      </div>
+    </div>
+    <div class="product">
+      <img src="assets/PiIls.png" alt="" width="400" height="800">
+      <div class="product-text">
+        <p>Mind-Numbing Pills</p>
+        <p>No prescription required. Side effects are nothing to worry about.</p>
+        <small>Price: $10.00</small>
+      </div>
+    </div>
+  </div>
+
+  <a class="next" href="#" id="buy-now">Buy Now</a>
+</div>
+
+
+<div class="popup" data-delay="3" hidden>
+  <img src="assets/donchere.png" alt="">
+  <button data-close>No</button>
+</div>
+
+
+<div class="popup" id="buy-popup" hidden>
+  <p>Buy Everything?</p>
+  <a class="next" href="fish.html">Yes</a>
+</div>
+
+<script src="popups.js"></script>
+<script>
+  document.getElementById("buy-now").addEventListener("click", function (e) {
+    e.preventDefault();
+    document.getElementById("buy-popup").hidden = false;
+  });
+</script>
   </div>
 </body>
 </html>

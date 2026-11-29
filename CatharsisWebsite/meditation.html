@@ -12,9 +12,35 @@
 <body class="page-meditation">
   <div class="content">
   <p class="page-number">Page 5 of 10</p>
-  <h1>Meditation</h1>
-  <p>Meditation text goes here. (Strange image + pop-up 1)</p>
+  <h1>Guided Meditation!</h1>
+  <p>Wait here for some guided breathing exercises.</p>
   <a class="next" href="products.html">Next</a>
   </div>
+  <template id="breath-popup">
+  <div class="popup">
+    <img src="assets/Breathe.png" alt="">
+    <button>OK</button>
+  </div>
+</template>
+
+<script>
+  var template = document.getElementById("breath-popup");
+  var count = 0;
+  var MAX = 40;       
+  var timer;
+
+  function spawn() {
+    if (count >= MAX) { clearInterval(timer); return; }
+    var box = template.content.firstElementChild.cloneNode(true);
+    box.style.top  = (10 + Math.random() * 80) + "%";   // random spot
+    box.style.left = (10 + Math.random() * 80) + "%";
+    box.querySelector("button").addEventListener("click", function () { box.remove(); });
+    document.body.appendChild(box);
+    count++;
+  }
+
+
+  setTimeout(function () { spawn(); timer = setInterval(spawn, 1000); }, 5000);
+</script>
 </body>
 </html>

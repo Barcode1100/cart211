@@ -77,7 +77,7 @@ a.next {
 
 .wait-20 {
   visibility: hidden;
-  animation: reveal 0s linear 20s forwards;
+  animation: reveal 0s linear 15s forwards;
 }
 @keyframes reveal { to { visibility: visible; } }
 
@@ -88,3 +88,110 @@ a.next {
   width: 90%;           
   height: auto;
 }
+
+
+.step input:not(:valid) ~ .next { display: none; }
+
+
+.step a.next { margin-right: 10px; }
+
+/* ---------- POP-UPS ---------- */
+.popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+  background: #fff;
+  color: #222;
+  border: 2px solid #222;
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.4);
+  padding: 12px;
+  text-align: center;
+  max-width: 90vw;
+}
+.popup[hidden] { display: none; }
+.popup img { display: block; max-width: 100%; max-height: 60vh; margin: 0 auto 10px; }
+.popup button, .popup a.next {
+  font: inherit;
+  padding: 6px 18px;
+  margin: 0 6px;
+  border: 2px solid #222;
+  background: #eee;
+  color: #222;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+
+.side-left {
+  position: fixed;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: min(800px, 100vh);   
+  width: auto;
+  z-index: 0;
+  pointer-events: none;
+}
+@media (max-width: 1250px) { .side-left { display: none; } }  
+
+
+.page-meditation a.next {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2000;
+}
+
+
+.page-products .content { max-width: 1300px; }
+.products { display: flex; gap: 20px; justify-content: center; margin: 20px 0; }
+.product { flex: 1 1 0; max-width: 400px; min-width: 0; }
+.product img { display: block; width: 100%; height: auto; }   /* 400 x 800 */
+.product-text { margin-top: 8px; padding: 10px; border: 2px solid #222; background: rgba(255, 255, 255, 0.9); }
+@media (max-width: 700px) { .products { flex-direction: column; align-items: center; } }
+#buy-popup { z-index: 1100; }
+
+
+.terms {
+  height: 180px;
+  overflow-y: scroll;
+  border: 2px solid #222;
+  background: #fff;
+  padding: 10px;
+  margin: 12px 0;
+  font-size: 20px;
+}
+.terms p { margin: 0 0 8px; }
+
+.consent label { display: block; margin: 6px 0; cursor: pointer; }
+.consent input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+.consent .agree-label { display: inline; }
+
+
+.consent a.accept {
+  display: block;
+  width: fit-content;
+  margin-top: 16px;
+  font-size: 1.8rem;
+  padding: 14px 40px;
+}
+
+.consent .tiny {
+  display: block;
+  margin-top: 14px;
+  font-size: 14px;
+  color: #777;
+}
+
+
+.must { display: none; color: #a00; margin: 8px 0 0; }
+#agree:not(:checked) ~ .must { display: block; }
+#agree:not(:checked) ~ .accept { display: none; }
