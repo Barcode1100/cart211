@@ -199,7 +199,7 @@ a.next {
   top: 50%;
   transform: translateY(-50%);
   width: clamp(120px, 20vw, 400px);
-  /* Min 120px, scales at 20% viewport width, Max 400px */
+  
   height: auto;
   max-height: 100vh;
   z-index: 0;

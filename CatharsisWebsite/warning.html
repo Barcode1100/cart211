@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,20 +10,21 @@
   <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body class="page-warning">
   <div class="content">
     <p class="page-number">Page 9 of 10</p>
-    <h1>Fake Warning Page</h1>
+    <h1>Warning!</h1>
 
     <p>Hello <span data-fill="name">stranger</span>.
-       You would think that at the age of <span data-fill="age">your age</span>
-       you would learn some basic internet safety?</p>
+      You would think that at the age of <span data-fill="age">your age</span>
+      you would learn some basic internet safety?</p>
 
     <p>We know you are currently in <span data-fill="country">somewhere</span>,
-       and we are steadily honing in on your precise location.</p>
+      and we are steadily honing in on your precise location.</p>
 
     <p>For someone who finds it <span data-fill="breathing"></span> to breathe,
-       maybe our presence will change that.</p>
+      maybe our presence will change that.</p>
 
     <p id="if-alone" hidden>Perhaps it isn't a good thing to be browsing alone, right?</p>
     <p id="if-not-alone" hidden>There might be others with you right now. However, that won't matter!</p>
@@ -33,7 +35,7 @@
   </div>
 
   <script>
-   
+
     document.querySelectorAll("[data-fill]").forEach(function (blank) {
       var answer = sessionStorage.getItem(blank.dataset.fill);
       if (answer) blank.textContent = answer;
@@ -47,4 +49,5 @@
     }
   </script>
 </body>
+
 </html>
